@@ -1,0 +1,322 @@
+/* MIRA Dashboard — Dark theme optimized for projector display */
+
+:root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --border: #2a2d3a;
+    --text: #e4e6f0;
+    --text-dim: #8b8fa3;
+    --primary: #4a9eff;
+    --green: #2dd4a0;
+    --yellow: #fbbf24;
+    --red: #f87171;
+    --orange: #fb923c;
+    --radius: 12px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+}
+
+.status {
+    margin-left: auto;
+    font-size: 0.9rem;
+    color: var(--yellow);
+}
+
+.status.connected { color: var(--green); }
+.status.error { color: var(--red); }
+
+/* Grid Layout */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 16px;
+    padding: 16px;
+    height: calc(100vh - 60px);
+}
+
+/* Panels */
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color 0.3s;
+}
+
+.panel.alert-warning { border-color: var(--yellow); }
+.panel.alert-critical { border-color: var(--red); box-shadow: 0 0 20px rgba(248, 113, 113, 0.2); }
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.panel-header h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* CO₂ Panel */
+.co2-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--green);
+    transition: color 0.3s;
+}
+
+.co2-value.warning { color: var(--yellow); }
+.co2-value.critical { color: var(--red); animation: pulse 1s infinite; }
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.sensor-row {
+    display: flex;
+    gap: 24px;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.chart-container {
+    flex: 1;
+    min-height: 0;
+}
+
+/* Voice Panel */
+.voice-status {
+    font-size: 1rem;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+}
+
+.voice-status.listening { color: var(--yellow); }
+.voice-status.thinking { color: var(--primary); }
+.voice-status.speaking { color: var(--green); }
+
+.voice-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.voice-question {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    font-style: italic;
+}
+
+.voice-answer {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+/* Voting Panel */
+.vote-bars {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    justify-content: center;
+}
+
+.vote-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vote-label {
+    font-size: 1.6rem;
+    font-weight: 700;
+    width: 36px;
+    text-align: center;
+}
+
+.vote-bar-bg {
+    flex: 1;
+    height: 40px;
+    background: var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.vote-bar {
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.4s ease;
+}
+
+.vote-bar-a { background: linear-gradient(90deg, #4a9eff, #7bb8ff); }
+.vote-bar-b { background: linear-gradient(90deg, #fb923c, #fbbf24); }
+
+.vote-percent {
+    font-size: 1.4rem;
+    font-weight: 700;
+    width: 60px;
+    text-align: right;
+}
+
+.vote-voters {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin: 8px 0;
+}
+
+.badge {
+    background: var(--primary);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.badge-tech {
+    background: #1d4ed8;
+}
+
+/* Camera Panel */
+.camera-feed {
+    flex: 1;
+    position: relative;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.camera-feed img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.camera-overlay {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(45, 212, 160, 0.9);
+    color: #000;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--border);
+    color: var(--text);
+}
+
+.btn-demo {
+    background: transparent;
+    border: 1px dashed var(--border);
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-top: auto;
+}
+
+.btn-group {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+/* Alert Banner */
+.alert-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px 24px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+    z-index: 100;
+    animation: slideUp 0.3s ease;
+}
+
+.alert-banner.warning { background: var(--yellow); color: #000; }
+.alert-banner.critical { background: var(--red); color: #fff; }
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+/* Responsive: single column on small screens */
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        height: auto;
+    }
+    .panel { min-height: 300px; }
+}

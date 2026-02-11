@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# OpenVINO models (download separately)
+vision/models/*.bin
+vision/models/*.xml
+!vision/models/.gitkeep
+
+# Audio temp files
+*.wav
+*.mp3
+
+# Logs
+*.log

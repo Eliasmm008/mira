@@ -1,0 +1,23 @@
+# Web server
+fastapi==0.115.*
+uvicorn[standard]==0.34.*
+aiofiles==24.*
+python-multipart==0.0.*
+jinja2==3.1.*
+
+# MQTT
+paho-mqtt==2.1.*
+
+# OpenAI API
+openai==1.61.*
+
+# Computer Vision
+opencv-python-headless==4.10.*
+openvino==2024.6.*
+
+# Audio
+sounddevice==0.5.*
+numpy==2.1.*
+
+# Utilities
+python-dotenv==1.0.*

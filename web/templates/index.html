@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIRA — Modular Intelligent Room Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">🏫 MIRA</div>
+        <div class="subtitle">Modular Intelligent Room Assistant</div>
+        <div class="status" id="connectionStatus">● Connecting...</div>
+    </header>
+
+    <!-- Main Grid: 4 panels -->
+    <main class="grid">
+
+        <!-- Panel 1: CO₂ & Air Quality -->
+        <section class="panel" id="panelCO2">
+            <div class="panel-header">
+                <h2>🌬️ Air Quality</h2>
+                <div class="co2-value" id="co2Value">-- ppm</div>
+            </div>
+            <div class="sensor-row">
+                <span id="tempValue">--°C</span>
+                <span id="humValue">--%</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="co2Chart"></canvas>
+            </div>
+            <button class="btn btn-demo" id="btnBreathe" title="Simulate CO₂ rise">
+                💨 Simulate Breathe
+            </button>
+        </section>
+
+        <!-- Panel 2: Voice Assistant -->
+        <section class="panel" id="panelVoice">
+            <div class="panel-header">
+                <h2>🗣️ Voice Assistant</h2>
+            </div>
+            <div class="voice-status" id="voiceStatus">Ready</div>
+            <div class="voice-content">
+                <div class="voice-question" id="voiceQuestion">Press button to ask MIRA</div>
+                <div class="voice-answer" id="voiceAnswer"></div>
+            </div>
+            <button class="btn btn-primary" id="btnAsk">
+                🎤 Ask MIRA
+            </button>
+        </section>
+
+        <!-- Panel 3: Voting -->
+        <section class="panel" id="panelVoting">
+            <div class="panel-header">
+                <h2>📊 Classroom Voting</h2>
+                <span class="badge" id="voteCount">0 votes</span>
+            </div>
+            <div class="vote-bars">
+                <div class="vote-row">
+                    <span class="vote-label">A</span>
+                    <div class="vote-bar-bg">
+                        <div class="vote-bar vote-bar-a" id="barA" style="width: 0%"></div>
+                    </div>
+                    <span class="vote-percent" id="percentA">0%</span>
+                </div>
+                <div class="vote-row">
+                    <span class="vote-label">B</span>
+                    <div class="vote-bar-bg">
+                        <div class="vote-bar vote-bar-b" id="barB" style="width: 0%"></div>
+                    </div>
+                    <span class="vote-percent" id="percentB">0%</span>
+                </div>
+            </div>
+            <div class="vote-voters" id="votersList"></div>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnStartPoll">▶ New Poll</button>
+                <button class="btn btn-secondary" id="btnStopPoll">⏹ End Poll</button>
+            </div>
+        </section>
+
+        <!-- Panel 4: Camera / Hand Detection -->
+        <section class="panel" id="panelCamera">
+            <div class="panel-header">
+                <h2>👁️ Hand Detection</h2>
+                <span class="badge badge-tech">Intel OpenVINO</span>
+            </div>
+            <div class="camera-feed">
+                <img id="cameraImage" src="" alt="Camera feed">
+                <div class="camera-overlay" id="handAlert" style="display:none">
+                    ✋ Hand Raised!
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Alert Banner -->
+    <div class="alert-banner" id="alertBanner" style="display:none">
+        <span id="alertMessage"></span>
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>
